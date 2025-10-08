@@ -1,0 +1,42 @@
+{
+  "name": "Lean 4 Verification Server",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+  
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": false,
+      "installOhMyZsh": false,
+      "upgradePackages": true
+    }
+  },
+  
+  "postCreateCommand": "bash /workspaces/lean-verifier-codespace/setup.sh",
+  
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "leanprover.lean4"
+      ],
+      "settings": {
+        "terminal.integrated.shell.linux": "/bin/bash"
+      }
+    }
+  },
+  
+  "remoteUser": "vscode",
+  
+  "mounts": [
+    "source=${localWorkspaceFolder}/.cache,target=/home/vscode/.cache,type=bind,consistency=cached"
+  ],
+  
+  "workspaceFolder": "/workspaces/lean-verifier-codespace",
+  
+  "onCreateCommand": "echo 'Container created'",
+  
+  "postStartCommand": "echo 'Codespace ready for Lean verification'",
+  
+  "forwardPorts": []
+}
+
